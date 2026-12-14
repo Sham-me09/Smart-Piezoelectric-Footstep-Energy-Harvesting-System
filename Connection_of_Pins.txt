@@ -1,0 +1,105 @@
+CONNECTION OF PINS
+Smart Piezoelectric Footstep Energy Harvesting System
+=====================================================
+
+This document records the circuit connections provided for the current
+prototype. Check the module labels and polarity before powering the circuit.
+
+1. PIEZOELECTRIC SENSORS TO FULL-BRIDGE RECTIFIER
+
+- Connect all 30 piezoelectric sensors in series.
+- Connect the two output wires from the series-connected piezoelectric
+  sensors to the two AC (~) input terminals of the full-bridge rectifier
+  (made using four diodes).
+- Connect bridge rectifier (+) to the positive (+) terminal of the 100 uF
+  capacitor.
+- Connect bridge rectifier (-) to the negative (-) terminal of the 100 uF
+  capacitor.
+
+2. VOLTAGE SENSOR MODULE TO ARDUINO
+
+- Voltage sensor VCC -> Arduino 5V.
+- Voltage sensor GND -> Arduino GND.
+- Voltage sensor signal (S) -> Arduino A0.
+- Connect the voltage sensor's measurement/input terminals across the
+  capacitor: sensor positive input to capacitor (+), and sensor negative
+  input to capacitor (-), observing the sensor module's polarity and
+  permitted input-voltage range.
+
+3. 16x2 LCD WITH I2C TO ARDUINO
+
+- LCD SDA -> Arduino A4.
+- LCD SCL -> Arduino A5.
+- LCD VCC -> Arduino 5V.
+- LCD GND -> Arduino GND.
+
+4. TP4056 MODULE TO 18650 BATTERY AND MT3608 INPUT
+
+- TP4056 B+ -> 18650 Li-ion battery positive (+).
+- TP4056 B- -> 18650 Li-ion battery negative (-).
+- TP4056 OUT+ -> MT3608 input positive (IN+).
+- TP4056 OUT- -> MT3608 input negative (IN-).
+
+5. MT3608 BOOST CONVERTER TO ARDUINO
+
+- MT3608 output positive (VOUT+ / OUT+) -> Arduino 5V.
+- MT3608 output negative (VOUT- / OUT-) -> Arduino GND.
+- MT3608 input positive (IN+) -> TP4056 OUT+.
+- MT3608 input negative (IN-) -> TP4056 OUT-.
+
+Note: Some MT3608 boards label their input terminals IN+ and IN-, while
+others may use different markings. Follow the actual labels printed on
+your board. The terms "VN+" and "VN-" in the original connection notes
+have been written here as IN+ and IN-; verify this against your module.
+
+6. 18650 BATTERY TO TP4056
+
+- 18650 Li-ion battery positive (+) -> TP4056 B+.
+- 18650 Li-ion battery negative (-) -> TP4056 B-.
+
+IMPORTANT CIRCUIT REVIEW NOTES
+==============================
+
+1. The connections above describe the piezoelectric rectifier/capacitor
+   measurement section and the battery-powered Arduino section. As listed,
+   there is NO electrical connection from the rectifier/capacitor output
+   to the TP4056 charging input (IN+ and IN-). Therefore, these connections
+   alone do not show how energy harvested by the piezoelectric sensors
+   charges the 18650 battery.
+
+2. A TP4056 is a single-cell Li-ion battery charging module. Its charging
+   input is normally marked IN+ and IN- and requires a suitable regulated
+   DC supply. Do not connect the piezoelectric rectifier output directly
+   to the battery terminals (B+ / B-). A suitable energy-harvesting,
+   voltage-regulation and charge-control stage must be designed and
+   verified before attempting to charge the battery from the piezo array.
+
+3. The MT3608 is a boost converter, not a battery charger. It raises the
+   voltage supplied at its input; it does not perform the required
+   Li-ion charging control.
+
+4. Before connecting the MT3608 output to Arduino 5V, adjust and measure
+   its output with a multimeter. Ensure it is regulated to the voltage
+   required by the Arduino board. Do not assume the module is set to 5V.
+
+5. Check the voltage sensor module's maximum input voltage and scaling
+   ratio. Ensure the voltage at its measurement terminals and its output
+   to Arduino A0 remain within the Arduino's permitted limits.
+
+6. Confirm the polarity and voltage ratings of the 100 uF capacitor,
+   bridge rectifier, battery, and all modules. A 18650 cell is a
+   rechargeable Li-ion battery and must use an appropriate protected
+   charging arrangement. Avoid short circuits and reverse polarity.
+
+7. The Arduino, LCD, and voltage sensor need a common ground reference.
+   The wiring listed above connects the sensor and LCD grounds to Arduino
+   GND and the MT3608 output negative to Arduino GND. Verify the complete
+   grounding arrangement in the physical circuit.
+
+END OF CONNECTION LIST
+
+
+REFERENCE LINK
+==============
+DIY Footstep Power Generation Project for Engineering and Science:
+https://www.mechanic37.com/diy-footstep-power-generation-project-for-engineering-and-science.html
