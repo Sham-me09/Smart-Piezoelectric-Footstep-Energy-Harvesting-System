@@ -1,0 +1,1 @@
+No software license has been selected. Add a LICENSE file only after the team agrees on reuse and attribution terms. The original report and photographs remain team project materials.
