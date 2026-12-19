@@ -43,12 +43,12 @@ The report describes **four footstep tiles with ten piezoelectric sensors per ti
 
 ## Team
 
-| ID | Member |
-|---|---|
-| 202414069 | Zarin Tasnim |
-| 202414081 | Sumaiya Fahmida |
-| 202414092 | Fariha Nowshin |
-| 202414093 | Mhamuda Shafiq Shamme |
+| Member |
+|---|
+| Zarin Tasnim |
+| Sumaiya Fahmida |
+| Fariha Nowshin |
+| Mhamuda Shafiq Shamme |
 
 ## Prototype photographs
 
